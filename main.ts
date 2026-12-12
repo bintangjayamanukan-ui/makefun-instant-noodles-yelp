@@ -25,6 +25,10 @@ function validate(line: string): void {
   if (count > MAX_CHARS) {
     throw new Error(`entry is ${count} characters, over the ${MAX_CHARS} limit`);
   }
+  // A Yelp review needs its star rating folded into the voice.
+  if (!line.startsWith("★")) {
+    throw new Error("entry must open with its star rating");
+  }
 }
 
 function main(): void {
